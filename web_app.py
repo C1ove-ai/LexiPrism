@@ -184,12 +184,13 @@ def make_handler(state: StudioState):
                 if path == "/api/generate":
                     prompt = str(body.get("prompt", "")).strip()
                     if not prompt:
-                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "请输入需求描述"})
+                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Prompt is required"})
                         return
                     task_type = str(body.get("task_type", "auto"))
                     domain = str(body.get("domain", "aigc"))
+                    lang = str(body.get("lang", "en"))
                     sid, pipe = state.create_session(domain=domain)
-                    turn = pipe.generate(prompt, task_type=task_type)
+                    turn = pipe.generate(prompt, task_type=task_type, lang=lang)
                     self._send_json(
                         HTTPStatus.OK,
                         {
@@ -203,14 +204,15 @@ def make_handler(state: StudioState):
                 if path == "/api/revise":
                     sid = str(body.get("session_id", ""))
                     feedback = str(body.get("feedback", "")).strip()
+                    lang = str(body.get("lang", "en"))
                     pipe = state.get_session(sid)
                     if not pipe:
-                        self._send_json(HTTPStatus.NOT_FOUND, {"error": "会话已失效，请重新发起创作"})
+                        self._send_json(HTTPStatus.NOT_FOUND, {"error": "Session expired, please start a new compilation"})
                         return
                     if not feedback:
-                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "请输入修改意见"})
+                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Revision feedback is required"})
                         return
-                    turn = pipe.revise(feedback)
+                    turn = pipe.revise(feedback, lang=lang)
                     self._send_json(
                         HTTPStatus.OK,
                         {

@@ -164,17 +164,22 @@ class TestWebStudioAPI(unittest.TestCase):
 
         gen = self._request_json(
             "/api/generate",
-            {"prompt": "水浒传人物，2d水墨风，炫酷特效打斗", "task_type": "video"},
+            {"prompt": "I want a Japanese manga female character based on Bai Ze, modern fashion, strong perspective", "task_type": "image", "lang": "en"},
         )
         sid = gen["session_id"]
         self.assertEqual(gen["turn"]["ir"]["version"], 1)
+        # Ensure pure English output in EN mode (zero CJK characters)
+        en_blob = json.dumps(gen["turn"], ensure_ascii=False)
+        self.assertFalse(any("\u4e00" <= ch <= "\u9fff" for ch in en_blob))
 
         rev = self._request_json(
             "/api/revise",
-            {"session_id": sid, "feedback": "换成武松双戒刀，不要彩色改成纯黑白"},
+            {"session_id": sid, "feedback": "Paris Haute Couture runway luxury tailoring", "lang": "en"},
         )
         self.assertEqual(rev["turn"]["ir"]["version"], 2)
-        self.assertGreaterEqual(len(rev["turn"]["revision_deltas"]), 2)
+        self.assertGreaterEqual(len(rev["turn"]["revision_deltas"]), 1)
+        rev_blob = json.dumps(rev["turn"], ensure_ascii=False)
+        self.assertFalse(any("\u4e00" <= ch <= "\u9fff" for ch in rev_blob))
 
         undone = self._request_json("/api/undo", {"session_id": sid})
         self.assertEqual(undone["turn"]["ir"]["version"], 1)

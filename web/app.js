@@ -187,7 +187,7 @@
           title: "Mythical Bai Ze · Japanese Manga Cover",
           desc: "Avant-garde modern styling × extreme low-angle foreshortening (try revising with Paris Haute Couture next)",
           prompt:
-            "我想要一张以山海经生物-白泽为原型的拟人形象（女生），画风要像日系的漫画一样，但是人物的穿着很现代化很时尚前卫，画面要有张力和强透视感，要给人视觉冲击力，女生的形象设计要参考原著",
+            "I want a Japanese manga-style female character based on the mythical Chinese beast Bai Ze, wearing modern avant-garde fashion, with dramatic perspective and strong visual impact, faithful to the original legend.",
         },
         {
           tag: "T2V / I2V · Ink Sakuga",
@@ -195,7 +195,7 @@
           taskType: "video",
           title: "Water Margin · 2D Ink-Wash Action",
           desc: "One-line rough idea → dry-brush feibai strokes + sakuga impact frames + crimson spark shockwave",
-          prompt: "水浒传人物，2d水墨风，炫酷特效打斗",
+          prompt: "Water Margin warrior, 2D Chinese ink-wash style, cool VFX fight",
         },
         {
           tag: "T2V / I2V · Cinematic",
@@ -204,7 +204,7 @@
           title: "Misty Bamboo Forest · Sudden Wind",
           desc: "Slow lateral tracking + foreground bokeh + layered secondary motion physics",
           prompt:
-            "我想做一段5秒的国风动画，一个小女孩在竹林里打伞走路，突然起风了，落叶飞起来，感觉很唯美、有点孤单，像电影一样高级。",
+            "A 5-second Chinese anime shot of a girl walking with an oiled-paper umbrella in a misty bamboo forest when a sudden breeze lifts leaves into the air, poetic and slightly lonely cinema vibe.",
         },
       ],
       ecommerce_photo: [
@@ -871,7 +871,11 @@
       `<span class="chip-prefix">${escapeHtml(t("quickPrefix"))}</span>` +
       items
         .map((raw) => {
-          const cleanPrompt = raw.includes("：") ? raw.split("：").slice(1).join("：").trim() : raw;
+          const cleanPrompt = raw.includes("：")
+            ? raw.split("：").slice(1).join("：").trim()
+            : raw.includes(": ")
+            ? raw.split(": ").slice(1).join(": ").trim()
+            : raw;
           return `<button class="chip" data-text="${escapeHtml(cleanPrompt)}">${escapeHtml(raw)}</button>`;
         })
         .join("");
@@ -901,6 +905,7 @@
             prompt: text,
             task_type: state.taskType,
             domain: state.domain,
+            lang: state.lang,
           }),
         });
         state.sessionId = data.session_id;
@@ -908,7 +913,11 @@
       } else {
         data = await apiFetch("/api/revise", {
           method: "POST",
-          body: JSON.stringify({ session_id: state.sessionId, feedback: text }),
+          body: JSON.stringify({
+            session_id: state.sessionId,
+            feedback: text,
+            lang: state.lang,
+          }),
         });
       }
       const elapsed = Math.max(12, Math.round(performance.now() - t0));
