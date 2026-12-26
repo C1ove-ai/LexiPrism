@@ -1,10 +1,22 @@
 # LexiPrism
 
-**A Domain-Aware Intent Compiler for Creators and AI Agents.**
+> **Not just another prompt polisher — an Intent Compiler that compiles rough, plain-language ideas into a controllable Domain IR (`IntentIR`) and engine-specific prompts, backed by plain-language diffs for locked multi-round revisions.**
 
 LexiPrism refracts rough, plain-language ideas into a **model-agnostic Domain IR (`IntentIR`)**, compiles **engine-specific professional prompts (`T2V`, decoupled `Keyframe + I2V`, `T2I`)** alongside **human-readable visual previews and terminology glossaries**, and supports **locked multi-round incremental revisions**.
 
 English | [简体中文](./README.md)
+
+---
+
+## Core Innovations & Contributions
+
+| Dimension | Conventional Prompt Optimizers | LexiPrism |
+| :--- | :--- | :--- |
+| **1. Architecture** | Rewrite raw text directly into a single monolithic prompt tightly coupled to one model. | **Compiler Architecture (`IntentIR` + `Target-Model Compiler`)**: Decouples structured domain intent (`IntentIR`) from engine dialects, including automatic **Dual-Stage Animation Splitting** (static `Keyframe` at `t=0s` + delta-only `I2V Motion` prompt to prevent character drift). |
+| **2. Interaction** | Single-turn black-box English output; tweaking one detail often rewrites and drifts the entire style. | **Reversible Dual-View + Locked Incremental Revision**: Outputs both AI-ready prompts and plain-language previews/glossaries; follow-up edits patch only targeted slots, lock untouched dimensions, show explicit **Diffs**, and support instant rollback. |
+| **3. Semantic Translation** | Prone to stuffing legacy low-signal tags (`8k`, `masterpiece`, `epic`) ignored by modern video models. | **Physically Grounded Compilation + Buzzword Sanitizer**: Translates abstract moods into photographable visual physics (framing scale, negative space, secondary motion, sakuga impact frames, architectural tailoring) while stripping legacy tag bloat. |
+| **4. Guardrails** | No motion budget or conflict validation, causing distorted limbs or conflicting camera moves in 5s clips. | **Motion Budget & Drift Guard**: Protects core intent via `intent_lock` and validates camera conflicts, single-shot motion budgets, and subject consistency anchors before output. |
+| **5. Delivery** | Scattered chat snippets or heavy closed SaaS platforms. | **Zero-Dependency Triple Interface**: Ships the same core engine and 6 pluggable domain packs as a **Local Web Studio**, **Interactive CLI/SDK** (any OpenAI-compatible API or local Ollama), and portable **Agent Skill (`SKILL.md`)**. |
 
 ---
 
