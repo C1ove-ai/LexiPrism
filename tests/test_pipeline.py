@@ -73,6 +73,7 @@ class TestLexiPrismPipeline(unittest.TestCase):
         self.assertIn("给 AI 的专业指令", rendered)
         self.assertIn("通俗解释与术语对照", rendered)
         self.assertIn("本轮增量修改明细", rendered)
+        self.assertIn("推荐微调方向", rendered)
 
         reverted = self.pipeline.undo()
         self.assertIsNotNone(reverted)

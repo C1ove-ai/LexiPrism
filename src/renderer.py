@@ -76,5 +76,10 @@ def render_turn_result(
     if turn.retrieved_knowledge_summary:
         lines.append("▶ 词库命中：" + " | ".join(turn.retrieved_knowledge_summary[:5]))
 
+    if ir.clarification_suggestions:
+        lines.append("\n▶ 推荐微调方向（直接输入大白话即可增量修改）：")
+        for tip in ir.clarification_suggestions[:3]:
+            lines.append(f"  · {tip}")
+
     lines.append("\n" + "=" * 76)
     return "\n".join(lines)

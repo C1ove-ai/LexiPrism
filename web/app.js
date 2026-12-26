@@ -363,6 +363,7 @@
           </div>
           <div class="diff-stack">${diffsHtml}</div>
           ${hitsHtml ? `<div class="kb-hits">${hitsHtml}</div>` : ""}
+          <div class="msg-followup">满意这一版（v${v}）吗？可点击右上角「定稿并导出」，或继续输入修改意见进行局部增量返修。</div>
         `;
       } else {
         sysDiv.innerHTML = `
@@ -372,6 +373,7 @@
           </div>
           <div style="color:var(--text-muted);line-height:1.65;">${escapeHtml(turn.ir.plain_preview)}</div>
           ${hitsHtml ? `<div class="kb-hits">${hitsHtml}</div>` : ""}
+          <div class="msg-followup">满意这一版（v${v}）吗？可点击右上角「定稿并导出」，或直接用大白话告诉我想调整哪里（未提及维度保持锁定）。</div>
         `;
       }
       feedEl.appendChild(sysDiv);
@@ -520,6 +522,34 @@
     exportBtn.disabled = false;
   }
 
+  function renderDynamicQuickChips(turn) {
+    const suggestions = (turn && turn.ir && turn.ir.clarification_suggestions) || [];
+    const fallback = [
+      "衣服的设计可以参考巴黎时装秀和名牌设计",
+      "不要那么孤单，改成夕阳温暖治愈的感觉",
+      "镜头改成缓慢推近看人物表情",
+      "纯黑白不要彩色",
+      "时长改成8秒，再加一点细雨",
+    ];
+    const items = suggestions.length ? suggestions.slice(0, 4) : fallback;
+    quickChips.innerHTML =
+      `<span class="chip-prefix">推荐微调</span>` +
+      items
+        .map((raw) => {
+          const cleanPrompt = raw.includes("：") ? raw.split("：").slice(1).join("：").trim() : raw;
+          return `<button class="chip" data-text="${escapeHtml(cleanPrompt)}">${escapeHtml(raw)}</button>`;
+        })
+        .join("");
+
+    quickChips.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        promptInput.value = chip.dataset.text || "";
+        promptInput.focus();
+      });
+    });
+    quickChips.classList.remove("hidden");
+  }
+
   async function handleSubmit() {
     const text = promptInput.value.trim();
     if (!text || state.busy) return;
@@ -552,7 +582,7 @@
       promptInput.value = "";
       promptInput.placeholder = "不满意哪里？直接输入修改意见（未提及维度保持锁定）...";
       composerHint.textContent = `当前基准 v${data.turn.ir.version} · 继续输入触发增量返修`;
-      if (state.domain === "aigc") quickChips.classList.remove("hidden");
+      renderDynamicQuickChips(data.turn);
       setStepperDone(data.turn, elapsed);
       renderFeed();
       renderVersionPills();
