@@ -1,0 +1,378 @@
+{
+  "domain_id": "aigc",
+  "domain_name": "AIGC 视频、动画与视觉概念设计",
+  "version": "3.0.0",
+  "description": "电影导演、漫画插画、时尚高定与动作原画全维度专业术语库（情绪物理化、16大画风配方、10大穿搭造型、14大运镜特效、10条防崩坏反模式）",
+  "emotion_to_visual_physics": [
+    {
+      "keywords": ["孤单", "孤独", "孤寂", "冷清", "落寞", "空旷", "寂寞", "清冷"],
+      "concept": "Solitude & Negative Space（负空间孤寂构图）",
+      "english_terms": ["vast negative space", "wide establishing shot with small subject proportion", "desaturated cool teal-and-gray palette", "elongated solitary shadow"],
+      "plain_explanation": "把镜头拉远留出大片空旷背景，让人物只占画面一小块，再配合偏冷的青灰色调，不用写“孤独”也能让画面自带孤寂感。"
+    },
+    {
+      "keywords": ["温暖", "治愈", "温馨", "温柔", "舒服", "阳光", "暖心", "柔和", "夕阳"],
+      "concept": "Golden Hour Warmth & Soft Bloom（暖调黄金时刻与柔光溢散）",
+      "english_terms": ["warm golden hour sunlight", "soft halation bloom", "amber and cream color palette", "dappled sunlight filtering through leaves", "gentle warm rim light"],
+      "plain_explanation": "用傍晚偏金黄的柔和阳光、树叶漏下的斑驳光斑和微微发亮的高光柔焦，让整个画面像加了一层温暖治愈的滤镜。"
+    },
+    {
+      "keywords": ["压迫", "紧张", "窒息", "恐惧", "危险", "惊悚", "悬疑", "吓人"],
+      "concept": "Low-Key Chiaroscuro & Dutch Angle（低调明暗对比与失衡倾斜构图）",
+      "english_terms": ["low-key chiaroscuro lighting", "subtle Dutch tilt angle", "tight claustrophobic framing", "harsh overhead shadows", "subtle handheld micro-shake"],
+      "plain_explanation": "把暗部压深只留局部强光，镜头稍微歪一点、构图挤紧一点并带点手持微晃，瞬间制造心理不安和窒息的压迫感。"
+    },
+    {
+      "keywords": ["史诗", "震撼", "宏大", "壮观", "霸气", "气势", "震撼感", "大片"],
+      "concept": "Epic Scale & Low-Angle Anamorphic（低机位仰拍与宏大比例尺）",
+      "english_terms": ["dramatic low-angle wide shot", "towering architectural or natural scale", "anamorphic widescreen composition", "dramatic god rays piercing storm clouds"],
+      "plain_explanation": "把机位放低往上仰拍，用微小前景衬托巨大背景，配合穿云而出的丁达尔光束和宽银幕构图，立刻拉出好莱坞大片的宏伟气势。"
+    },
+    {
+      "keywords": ["唯美", "梦幻", "浪漫", "诗意", "仙气", "意境", "高级"],
+      "concept": "Atmospheric Depth & Tyndall Light（空气透视与丁达尔氛围光）",
+      "english_terms": ["atmospheric aerial perspective", "soft volumetric Tyndall light rays", "shallow depth of field with foreground bokeh", "floating ambient dust motes or petals", "delicate translucent rim lighting"],
+      "plain_explanation": "在前景放虚化物体拉出纵深，在空气里加入微雾、浮尘或花瓣和斜射光束，让画面层次通透、自带电影诗意。"
+    },
+    {
+      "keywords": ["张力", "视觉冲击", "冲击力", "强透视", "酷炫", "帅气", "冷艳", "高傲"],
+      "concept": "High-Contrast Graphic Tension & Razor Rim Light（高反差平面张力与锐利轮廓光）",
+      "english_terms": ["razor-sharp backlit rim lighting", "deep graphic black ink shadows", "high-contrast minimalist palette of crisp white, deep ink black, and electric vermilion-gold accents", "magazine-cover graphic visual tension"],
+      "plain_explanation": "用极简纯白与深邃墨黑做强对比，再点亮高饱和朱红/赤金视觉焦点与硬朗边缘逆光，一秒拉出潮刊大片级视觉冲击。"
+    },
+    {
+      "keywords": ["热血", "燃", "激烈", "打斗", "速度感", "快节奏", "刺激", "动感", "炫酷特效"],
+      "concept": "Kinetic Combat Contrast & Ember Sparks（高燃动作反差与火星飞溅）",
+      "english_terms": ["razor-sharp high-contrast ink shadows with glowing crimson-gold accents", "blazing vermilion-gold ember trails and kinetic sparks", "explosive directional energy waves", "dramatic backlit silhouette separation"],
+      "plain_explanation": "用高反差光影勾勒爆发轮廓，配合高速炸裂的赤金火星拖尾与方向性气浪，让打斗画面充满扑面而来的力量感。"
+    },
+    {
+      "keywords": ["怀旧", "复古", "回忆", "年代感", "老电影", "忧伤", "港风"],
+      "concept": "35mm Film Halation & Step-Printing（35mm胶片光晕与抽帧韵味）",
+      "english_terms": ["35mm Kodak film grain", "subtle red-orange halation around highlights", "warm faded emerald and amber grading", "dreamy step-printed slow motion blur"],
+      "plain_explanation": "加入老胶片的细微颗粒、高光边缘泛红晕、略带暗角的暖绿复古色调和轻微拖影慢动作，瞬间唤起王家卫式的怀旧电影情绪。"
+    },
+    {
+      "keywords": ["赛博", "科幻", "未来", "霓虹", "机甲", "暗黑"],
+      "concept": "Cyberpunk Wet Reflections & Neon Contrast（湿润镜面反射与冷暖霓虹反差）",
+      "english_terms": ["rain-slicked asphalt specular reflections", "high-contrast cyan and magenta neon rim light", "volumetric street steam and haze", "anamorphic horizontal lens flare"],
+      "plain_explanation": "让地面湿漉漉地倒映出青蓝和品红的霓虹灯，配合街头蒸汽和金属做旧细节，避免廉价的“纯发光贴图”，做出真正的硬核科幻质感。"
+    },
+    {
+      "keywords": ["诡谲", "诡异", "克苏鲁", "神秘", "邪魅", "暗黑幻想", "哥特"],
+      "concept": "Uncanny Moonlight & Tenebrism Fog（冷月暗调主义与诡秘迷雾）",
+      "english_terms": ["tenebrism deep velvet shadows", "sickly silver-blue moonlight slicing through thick ground fog", "eerie bioluminescent micro-accents", "asymmetric unsettling framing"],
+      "plain_explanation": "把大片阴影压成天鹅绒般的极暗，只让冷冽月光与微弱生物荧光刺破浓雾，营造令人脊背发凉的神秘仪式感。"
+    },
+    {
+      "keywords": ["清新", "青春", "夏日", "日系空气感", "元气", "透亮", "纯欲"],
+      "concept": "Overexposed Airy Film & Cyan Skies（微过曝日系空气感胶片）",
+      "english_terms": ["soft slightly overexposed natural daylight", "pastel cyan and crisp white airy palette", "lens flare kissing billowing linen curtains", "Fujifilm Pro 400H nostalgic color science"],
+      "plain_explanation": "把高光微微提亮、暗部通透不发死，搭配淡青色天空与微风吹起的白纱，还原日系青春写真和胶片电影的透明空气感。"
+    },
+    {
+      "keywords": ["末日", "废土", "荒凉", "沧桑", "沙尘", "破败"],
+      "concept": "Scorched Ochre Haze & Gritty Atmospheric Dust（焦土沙尘与粗粝废土影调）",
+      "english_terms": ["choking ochre dust haze", "harsh bleached overhead desert sunlight", "weathered rust and sun-cracked textures", "bleached bleach-bypass film contrast"],
+      "plain_explanation": "用漫天黄沙雾霾、刺眼顶光和漂白胶片高反差质感，让废土世界的灼热与荒凉扑面而来。"
+    },
+    {
+      "keywords": ["禅意", "空灵", "极简", "安静", "佛系", "静谧"],
+      "concept": "Zen Minimalism & Ma Negative Space（东方“间”留白与静谧漫射光）",
+      "english_terms": ["generous Zen Ma negative space", "calm soft northern window diffused light", "muted ink, raw stone, and warm wood palette", "still mirror-like water reflections"],
+      "plain_explanation": "克制画面元素密度，大面积留白配合极其均匀柔和的自然漫射光和如镜水面，让人一眼静下心来。"
+    },
+    {
+      "keywords": ["奢华", "贵气", "高贵", "宫廷", "华丽", "璀璨"],
+      "concept": "Opulent Warm Rim & Velvet Specular Contrast（暗金柔光与天鹅绒质感反差）",
+      "english_terms": ["rich warm candlelight and soft golden specular highlights", "deep obsidian velvet shadow falloff", "intricate metallic gold filigree reflections", "shallow anamorphic bokeh orbs"],
+      "plain_explanation": "压暗背景凸显前景金属、宝石和丝绒的细腻反光，用柔和暗金光晕代替刺眼土豪金，呈现真正的顶级华贵感。"
+    }
+  ],
+  "style_recipes": [
+    {
+      "id": "japanese_manga_color_cover",
+      "keywords": ["日系漫画", "日漫", "漫画风", "漫画", "黑白漫画", "少年漫", "青年漫", "彩页"],
+      "name": "日系潮流漫画彩页（G笔墨线 + 网点肌理）",
+      "english_spec": "high-impact modern Japanese manga color cover illustration, bold expressive G-pen ink linework with varying line weights, deep graphic black ink shadows, and subtle halftone screentone textures",
+      "plain_explanation": "采用有粗细顿挫的手绘蘸水笔（G笔）墨线、利落黑影留白和局部半调网点肌理，锁定地道日漫封面张力，告别油腻网游厚涂风。"
+    },
+    {
+      "id": "chinese_ink_sakuga",
+      "keywords": ["水墨", "2d水墨", "2D水墨", "国画", "泼墨", "写意", "水浒", "武侠打斗", "雾山五行"],
+      "name": "国风 2D 泼墨高燃动作原画（飞白 + Sakuga）",
+      "english_spec": "high-energy 2D Chinese ink-wash action animation combining expressive dry-brush feibai calligraphy strokes, raw Xuan-paper grain, rich ink wash gradients, and fluid hand-drawn sakuga combat animation",
+      "plain_explanation": "把毛笔枯笔飞白、宣纸晕染肌理与顶级 2D 动作原画结合，既有东方水墨的写意笔力，又有《雾山五行》级的爆燃打击感。"
+    },
+    {
+      "id": "spiderverse_pop_25d",
+      "keywords": ["蜘蛛侠", "三渲二", "波普", "涂鸦", "潮酷动画", "美漫", "抽帧2.5D"],
+      "name": "纵横宇宙式 2.5D 波普涂鸦三渲二动画",
+      "english_spec": "stylized 2.5D comic-book CGI animation inspired by Into the Spider-Verse, visible Ben-Day halftone dots in shadows, chromatic aberration edges, expressive hand-inked contour lines, and stepped on-twos animation cadence",
+      "plain_explanation": "3D 立体空间叠加 2D 手绘描边、暗部波普网点、轻微色散和酷炫的“一拍二”抽帧节奏，潮流冲击力拉满。"
+    },
+    {
+      "id": "dunhuang_mineral_pigment",
+      "keywords": ["敦煌", "壁画", "岩彩", "飞天", "重彩", "唐风壁画", "金箔"],
+      "name": "敦煌岩彩重彩与贴金壁画美学",
+      "english_spec": "traditional Chinese mineral pigment painting inspired by Dunhuang frescoes, rich lapis lazuli blue, malachite green, vermilion red, distressed weathered gold-leaf accents, and fine iron-wire gongbi brushwork on textured plaster",
+      "plain_explanation": "运用石青、石绿、朱砂与斑驳贴金的矿物颜料质感，搭配精细工笔铁线描，呈现出跨越千年的东方神圣史诗感。"
+    },
+    {
+      "id": "chinese_anime_film",
+      "keywords": ["国风", "古风", "中国风", "仙侠", "国漫", "长安", "大鱼海棠"],
+      "name": "电影级 2D 国风手绘水彩动画",
+      "english_spec": "cinematic 2D Chinese animated film aesthetic, painterly watercolor and gouache background layers, clean expressive cel-shaded character linework, delicate ink-wash atmospheric mist",
+      "plain_explanation": "采用厚涂水彩质感的背景搭配干净精致的 2D 手绘人物线条，兼顾东方水墨留白与电影光影。"
+    },
+    {
+      "id": "ghibli_handdrawn",
+      "keywords": ["宫崎骏", "吉卜力", "手绘", "童话", "清新动画", "治愈动画"],
+      "name": "吉卜力式经典手绘赛璐璐动画",
+      "english_spec": "classic hand-drawn 2D cel animation inspired by Studio Ghibli, lush hand-painted gouache nature backgrounds, warm organic sunlight, subtle natural line boil texture",
+      "plain_explanation": "像经典手绘动画电影一样，背景有真实水粉笔触，色彩自然明快，人物线条柔和温暖。"
+    },
+    {
+      "id": "shinkai_luminous",
+      "keywords": ["新海诚", "二次元", "通透", "动漫电影", "青春", "云海", "日系唯美"],
+      "name": "高动态光影日系剧场版动画",
+      "english_spec": "high-budget Japanese anime feature film style, hyper-detailed luminous sky and clouds, intense backlit HDR sunlight with crisp lens flare, rich blue-violet and warm sunset contrast",
+      "plain_explanation": "强化天空云层的精细层次、强烈的逆光通透感和冷暖撞色，做出剧场版动漫的极致精致感。"
+    },
+    {
+      "id": "pixar_3d_stylized",
+      "keywords": ["皮克斯", "3D动画", "3d", "迪士尼", "Q版", "可爱3D", "盲盒"],
+      "name": "电影级 3D 风格化渲染（皮克斯质感）",
+      "english_spec": "feature-film 3D stylized CGI animation, soft subsurface scattering on skin, tactile micro-fibers on fabrics, expressive appealing character proportions, physically based soft global illumination",
+      "plain_explanation": "3D 立体动画风格，皮肤有淡淡透光感（次表面散射），衣服能看清细腻织物纹理，圆润讨喜又有电影级布光。"
+    },
+    {
+      "id": "unreal_cinematic_cg",
+      "keywords": ["写实CG", "3A游戏", "虚幻引擎", "黑神话", "写实3D", "CG大片"],
+      "name": "写实级 3A CG / 虚幻引擎电影渲染",
+      "english_spec": "photorealistic cinematic CGI rendered in Unreal Engine 5 style, physically accurate weathered surface textures, ray-traced global illumination, dense volumetric fog, cinematic 35mm filmic color grading",
+      "plain_explanation": "接近真实电影与顶级 3A 游戏过场动画的写实 CG，强调做旧材质、真实光线追踪和厚重空气感。"
+    },
+    {
+      "id": "live_action_cinema",
+      "keywords": ["实拍", "真人", "电影感", "纪录片", "摄影", "胶片"],
+      "name": "35mm 实拍电影摄影质感",
+      "english_spec": "live-action 35mm cinema cinematography, shot on ARRI Alexa with vintage anamorphic prime lens, natural skin textures, organic film grain, authentic physical camera motion",
+      "plain_explanation": "模拟专业电影摄影机与定焦镜头的真实拍摄质感，皮肤、衣物和自然光影都遵循真实物理规律。"
+    },
+    {
+      "id": "baroque_oil_painting",
+      "keywords": ["油画", "巴洛克", "古典厚涂", "暗黑幻想油画", "美术馆"],
+      "name": "古典巴洛克明暗厚涂油画",
+      "english_spec": "masterful dark Baroque oil painting on textured linen canvas, expressive impasto brushstrokes in highlights, deep chiaroscuro shadow glazing, rich museum-grade tonal depth",
+      "plain_explanation": "高光处有厚实立体的油画笔触肌理，暗部像古典油画一样通透深邃，戏剧张力极强。"
+    },
+    {
+      "id": "ukiyoe_woodblock",
+      "keywords": ["浮世绘", "版画", "和风", "百鬼夜行", "木刻"],
+      "name": "江户浮世绘木刻版画美学",
+      "english_spec": "traditional Japanese Ukiyo-e woodblock print aesthetic, crisp sumi-ink keyblock outlines, flat mineral-dyed color planes with subtle bokashi tonal gradations on fibrous washi paper",
+      "plain_explanation": "用利落墨线勾边、天然矿物平涂色块与和纸纤维渐晕，打造独树一帜的东方版画装饰美感。"
+    },
+    {
+      "id": "stop_motion_clay",
+      "keywords": ["定格动画", "粘土", "毛毡", "微缩模型", "手工感"],
+      "name": "定格微缩粘土/毛毡手工动画",
+      "english_spec": "tactile stop-motion miniature animation, handcrafted clay and felt textures with subtle fingerprint imperfections, tilt-shift macro lens shallow depth of field, cozy practical studio lighting",
+      "plain_explanation": "像手工捏出来的微缩世界，能隐约看到毛毡纤维和手工指纹，配合微距虚化显得极其精致可爱。"
+    },
+    {
+      "id": "retro_90s_vhs",
+      "keywords": ["VHS", "千禧年", "梦核", "90年代", "录像带", "复古DV"],
+      "name": "90 年代复古录像带 / 梦核胶片质感",
+      "english_spec": "authentic 1990s analog VHS camcorder aesthetic, soft chromatic bleed, subtle scanline grain, nostalgic fluorescent color cast, dreamy liminal atmosphere",
+      "plain_explanation": "模拟老式家用摄像机的轻微色散、柔焦噪点和微绿荧光灯偏色，自带强烈的时代记忆和梦核氛围。"
+    }
+  ],
+  "fashion_and_wardrobe_lexicon": [
+    {
+      "id": "paris_haute_couture",
+      "keywords": ["巴黎时装", "时装秀", "高定", "名牌", "奢侈品", "奢华", "秀场", "顶奢", "大牌"],
+      "term": "Paris Haute Couture Architectural Tailoring（巴黎高定建筑感立体剪裁）",
+      "english_spec": "avant-garde Paris Haute Couture ensemble featuring architectural sharp-shouldered tailoring, asymmetrical floor-sweeping crisp ivory silk duchesse cape-coat with sculptural plush fur stole collar, structured obsidian corset bodice, sleek tailored high-slit trousers, black silk opera gloves, surrealist sculpted gold couture jewelry, and architectural sculptural leather boots",
+      "plain_explanation": "不直接写容易触发风控的品牌名，而是用巴黎高定最核心的工艺行话（锐利雕塑宽肩、公爵缎披风、立体束胸、歌剧长手套、超现实鎏金浮雕珠宝），直接激活顶奢秀场大刊气场。"
+    },
+    {
+      "id": "avant_garde_techwear",
+      "keywords": ["时尚", "前卫", "现代", "潮流", "机能", "潮牌", "穿搭", "街头"],
+      "term": "Avant-Garde Deconstructed Techwear（前卫解构机能潮牌穿搭）",
+      "english_spec": "oversized deconstructed techwear trench jacket with dramatic asymmetrical layering, matte technical nylon fabrics, metallic Cobra buckles, flowing dark straps, and chunky futuristic platform boots",
+      "plain_explanation": "把“现代时尚前卫”落到具体剪裁与面料（不对称解构大外套、哑光机能面料、金属扣环、厚底靴），避免 AI 瞎穿普通卫衣牛仔裤。"
+    },
+    {
+      "id": "neo_chinese_couture",
+      "keywords": ["新中式", "国潮", "盘扣", "旗袍改良", "东方高定"],
+      "term": "Neo-Chinese Deconstructed Couture（新中式解构高定）",
+      "english_spec": "modern Neo-Chinese deconstructed couture blending structured mandarin-collar silk jacquard jacket, asymmetrical hand-knotted frog closures, translucent organza ink-cloud overskirt, and sleek contemporary ankle boots",
+      "plain_explanation": "把传统立领、盘扣、云纹提花真丝和现代极简廓形重新拼接，既有东方韵味又丝毫不显老气。"
+    },
+    {
+      "id": "song_dynasty_warrior",
+      "keywords": ["水浒", "梁山", "林冲", "武松", "鲁智深", "古装打斗", "宋代", "侠客", "武将"],
+      "term": "Weathered Song-Dynasty Lamellar & Billowing Battle Robe（做旧宋代札甲与残破战袍）",
+      "english_spec": "tattered dark indigo Song-Dynasty battle robe, weathered lamellar shoulder armor, bound cloth wrist bracers, and a vivid billowing crimson scarf providing high-contrast kinetic motion",
+      "plain_explanation": "用做旧札甲、残破战袍和一抹鲜红围巾做视觉锚点，既符合宋代江湖豪杰的历史气质，又在高速动作中自带飘逸层次。"
+    },
+    {
+      "id": "victorian_gothic_couture",
+      "keywords": ["哥特", "洛丽塔", "暗黑礼服", "吸血鬼", "蕾丝", "维多利亚"],
+      "term": "Dark Victorian Gothic Lace & Velvet Tailoring（维多利亚暗黑哥特蕾丝高定）",
+      "english_spec": "opulent dark Victorian Gothic couture featuring layered black Chantilly lace, structured crushed-velvet corset with antique silver filigree clasps, dramatic ruffled high collar, and cascading silk ribbons",
+      "plain_explanation": "用黑丝绒、尚蒂伊蕾丝与做旧古银雕花搭扣拉出层次分明的暗黑华丽感，避免发黑发糊成一团。"
+    },
+    {
+      "id": "y2k_liquid_chrome",
+      "keywords": ["Y2K", "千禧", "液态金属", "未来辣妹", "银色科幻"],
+      "term": "Y2K Liquid-Chrome Futurism（千禧液态金属未来主义）",
+      "english_spec": "bold Y2K futuristic streetwear combining sculpted liquid-chrome metallic chest plates, iridescent holographic windbreaker panels, sleek wraparound visor sunglasses, and translucent resin accessories",
+      "plain_explanation": "用流动感镜面银金属、镭射幻彩面料和流线护目镜，打造极度前卫吸睛的千禧未来风。"
+    },
+    {
+      "id": "quiet_luxury_editorial",
+      "keywords": ["静奢", "老钱风", "极简高级", "通勤大片", "优雅极简"],
+      "term": "Quiet Luxury Tailored Cashmere & Silk Drape（静奢羊绒真丝垂坠剪裁）",
+      "english_spec": "understated Quiet Luxury wardrobe featuring an impeccably draped camel cashmere overcoat, heavyweight ivory mulberry silk shirt, crisp pleated wide-leg wool trousers, and minimal brushed-gold sculptural earrings",
+      "plain_explanation": "去 Logo、重面料垂坠感与莫兰迪大地色系，靠羊绒和重磅真丝的自然褶皱传递低调昂贵感。"
+    }
+  ],
+  "camera_and_motion_lexicon": [
+    {
+      "id": "extreme_foreshortening",
+      "keywords": ["强透视", "透视感", "张力", "视觉冲击", "仰拍", "伸手", "冲出屏幕"],
+      "term": "Extreme Low-Angle Foreshortening & Dutch Tilt（极限低机位夸张透视与荷兰角斜切）",
+      "english_phrase": "extreme low-angle worm's-eye view with dramatic foreshortening and a sharp Dutch tilt diagonal composition",
+      "plain_explanation": "把镜头压到极低往上仰拍并斜切画面，让靠近镜头的肢体极度放大、远处身体急剧收缩，一秒制造冲破画框的压迫感。"
+    },
+    {
+      "id": "impact_smear_vfx",
+      "keywords": ["打斗", "特效", "劈斩", "出招", "动作戏", "炫酷", "爆发", "冲击"],
+      "term": "Sakuga Impact Frames, Ink Smear & Speed-Ramping（冲击帧、动势涂抹与变速升格）",
+      "english_phrase": "snappy forward push-in with kinetic ink smear frames, brief stark black-and-white impact frames, and dramatic slow-motion speed-ramping at the peak of the strike",
+      "plain_explanation": "顶级 2D 打戏的三大核武器：高速挥斩拉出狂野墨迹残影、爆发瞬间闪现黑白负片冲击帧、击中刹那放慢半拍，爽感直接拉满。"
+    },
+    {
+      "id": "lateral_tracking",
+      "keywords": ["横移", "跟着走", "侧面跟拍", "走路", "平移", "行走"],
+      "term": "Slow Lateral Tracking Shot（缓慢横移跟拍）",
+      "english_phrase": "slow lateral tracking shot moving smoothly alongside the subject",
+      "plain_explanation": "摄影机在侧面和人物保持同速平行移动，能自然带出前景和背景的视差层次，非常适合行走类镜头。"
+    },
+    {
+      "id": "slow_push_in",
+      "keywords": ["推近", "拉近", "特写", "看脸", "表情", "聚焦", "靠近"],
+      "term": "Slow Dolly Push-In（缓慢推镜）",
+      "english_phrase": "slow, steady dolly push-in gradually tightening onto the subject's face",
+      "plain_explanation": "镜头像架在轨道上一样丝滑地慢慢向前靠近人物，把观众注意力一点点吸进角色的情绪和表情里。"
+    },
+    {
+      "id": "dolly_zoom",
+      "keywords": ["希区柯克", "头晕", "震惊", "背景拉伸", "瞬间恍惚", "压迫突袭"],
+      "term": "Dolly Zoom / Vertigo Effect（希区柯克变焦）",
+      "english_phrase": "dramatic dolly zoom (Vertigo effect) where the background compresses while the subject stays anchored in frame",
+      "plain_explanation": "镜头移动的同时反向变焦，人物大小不变但背景骤然拉远或压近，是电影里表现震惊、恍惚的杀手锏。"
+    },
+    {
+      "id": "fpv_dive",
+      "keywords": ["穿越机", "俯冲", "飞行", "穿梭", "极速推进", "FPV"],
+      "term": "FPV Drone Dive-Through Shot（穿越机第一人称俯冲镜头）",
+      "english_phrase": "exhilarating high-speed FPV drone dive swooping smoothly down through the canyon toward the subject",
+      "plain_explanation": "像第一人称航拍穿越机一样高速俯冲穿梭在建筑或峡谷间，带来过山车般的沉浸失重感。"
+    },
+    {
+      "id": "orbit_arc",
+      "keywords": ["环绕", "转一圈", "旋转", "全景展示", "变身", "登场"],
+      "term": "Gentle Arc / Orbit Shot（优雅弧形环绕）",
+      "english_phrase": "smooth 90-degree arc orbit shot circling gently around the subject",
+      "plain_explanation": "镜头围着主体画弧线平稳转动（控制在 90° 左右防穿帮），立体展现人物和周围环境的关系。"
+    },
+    {
+      "id": "bullet_time",
+      "keywords": ["子弹时间", "时间静止", "冻结", "黑客帝国", "定格环绕"],
+      "term": "Bullet-Time Frozen Orbit（子弹时间冻结环绕）",
+      "english_phrase": "dramatic bullet-time camera sweep gliding smoothly around suspended airborne droplets and the frozen subject",
+      "plain_explanation": "把飞溅的水滴、火星和跳跃动作瞬间定格在半空，同时摄影机围绕主体丝滑滑动，科技大片感爆棚。"
+    },
+    {
+      "id": "crane_pull_back",
+      "keywords": ["拉远", "展现全景", "升起来", "俯瞰", "大场景", "收尾"],
+      "term": "Crane Pull-Back Reveal（摇臂拉升揭示镜头）",
+      "english_phrase": "sweeping crane shot pulling back and rising smoothly to reveal the vast surrounding landscape",
+      "plain_explanation": "镜头从人物身边慢慢往后退并向上升起，把整个宏大世界铺开在观众眼前，极具史诗感或孤寂感。"
+    },
+    {
+      "id": "rack_focus",
+      "keywords": ["对焦切换", "前景变清晰", "虚实切换", "视线转移"],
+      "term": "Rack Focus（焦点切换）",
+      "english_phrase": "smooth rack focus shifting sharpness from the foreground object to the subject in the background",
+      "plain_explanation": "先让前景清晰、背景模糊，再丝滑地把焦点切到后面的人物身上，像人眼转头看东西一样高级。"
+    },
+    {
+      "id": "wes_symmetry",
+      "keywords": ["对称", "居中", "强迫症", "童话构图", "布达佩斯"],
+      "term": "One-Point Symmetrical Framing（单点绝对对称构图）",
+      "english_phrase": "meticulous dead-center one-point symmetrical composition with balanced geometric architectural lines",
+      "plain_explanation": "把主体严格锁在画面正中，左右建筑与道具像照镜子一样完美对称，极具强迫症式的荒诞高级美学。"
+    },
+    {
+      "id": "secondary_motion",
+      "keywords": ["风", "头发", "衣摆", "衣服", "落叶", "裙子", "丝滑", "飘"],
+      "term": "Layered Secondary Motion（分层次级物理运动）",
+      "english_phrase": "natural secondary motion as hair strands, loose fabric sleeves, and airborne particles react organically with slight inertia",
+      "plain_explanation": "不仅让主角动，还让头发、衣袖、配饰和落叶顺着风向带一点延迟惯性地飘动，彻底告别“僵硬贴图感”。"
+    },
+    {
+      "id": "foreground_framing",
+      "keywords": ["层次", "电影感", "景深", "偷窥", "林中", "树林", "街道"],
+      "term": "Foreground Bokeh Framing（前景虚化框景）",
+      "english_phrase": "out-of-focus foreground elements softly framing the edges of the lens for deep spatial layering",
+      "plain_explanation": "在镜头最靠近观众的边缘放一点模糊的树枝、雨帘或门框，立刻把扁平画面拉开前、中、后三层立体感。"
+    }
+  ],
+  "anti_patterns": [
+    {
+      "id": "motion_overload",
+      "rule": "5秒单镜头内严禁塞入超过1种主导运镜或超过2个复杂转折动作，否则极易出现形变、穿帮和掉帧。",
+      "fix": "精简为单一流畅运镜 + 1个核心动作触发 + 自然次级运动；复杂剧情拆分为多镜头。"
+    },
+    {
+      "id": "dual_combat_clipping",
+      "rule": "单镜头视频生成应尽量规避双人贴身复杂缠斗与多肢体交错，极易出现四条胳膊和兵器穿模。",
+      "fix": "优先采用单人蓄势爆发破空斩，或单次极速兵器交锋冲击波定格。"
+    },
+    {
+      "id": "buzzword_pollution",
+      "rule": "现代视频与生图模型（Veo/Sora/Kling/Flux/MJ v6+）不吃旧式 SD 咒语（如 8k, masterpiece, best quality, trending on artstation），堆砌会稀释主体注意力。",
+      "fix": "全部替换为具体的光学、材质、剪裁与布光描述。"
+    },
+    {
+      "id": "conflicting_camera",
+      "rule": "避免在同一镜头中写入互斥运镜（如同时出现 static tripod shot 与 tracking shot，或同时 zoom in 与 pull back）。",
+      "fix": "只保留一条清晰、单向的镜头轨迹。"
+    },
+    {
+      "id": "abstract_only_emotion",
+      "rule": "禁止只用抽象情绪词（如 sad, epic, beautiful, cinematic）敷衍了事，AI 无法精准映射到视觉元素。",
+      "fix": "必须落地为景别、构图比例、色温、光源方向和动态环境粒子。"
+    },
+    {
+      "id": "i2v_static_bloat",
+      "rule": "图生视频（I2V）的 Motion Prompt 不应重复冗长地描述首帧已画好的静态外貌，否则容易诱发模型重绘导致角色变脸。",
+      "fix": "I2V Prompt 专注描述“运动变化量（运镜 + 动作 + 物理反馈）”与风格锁定。"
+    },
+    {
+      "id": "style_collision",
+      "rule": "切勿将冲突媒介混写（如同时写 photorealistic 35mm film 与 2D flat cel-shaded anime），会导致画面材质怪异发糊。",
+      "fix": "严格锁定单一主导渲染媒介，仅在光影或构图层面跨界借词。"
+    },
+    {
+      "id": "stiff_pose_syndrome",
+      "rule": "人物概念图仅写 standing in center 极易产出呆板证件照站姿，毫无视觉张力。",
+      "fix": "引入对角线重心偏移、前景伸展透视与衣发迎风动态线。"
+    }
+  ]
+}

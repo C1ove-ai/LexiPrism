@@ -1,0 +1,83 @@
+{
+  "domain_id": "ecommerce_photo",
+  "domain_name": "商业电商与静物广告摄影",
+  "version": "1.0.0",
+  "description": "将“拍得像大牌护肤品/很有食欲/高级感商品图”翻译为商业摄影棚布光、道具材质与高速微距行话",
+  "emotion_to_visual_physics": [
+    {
+      "keywords": ["高级", "大牌", "奢华", "护肤品", "香水", "化妆品", "高端"],
+      "concept": "Strip Softbox Edge Rim & Caustic Light（条形柔光箱勾边与水波焦散）",
+      "english_terms": ["precision strip softbox vertical specular highlight along glass bottle edge", "shimmering water caustic light patterns dancing across stone", "clean negative-space luxury advertising composition", "controlled micro-gradient studio backdrop"],
+      "plain_explanation": "在玻璃瓶边缘打出一道笔直利落的高光轮廓线，再让水波折射出的晶莹光影洒在天然石材台面上，瞬间拥有国际顶奢美妆大片质感。"
+    },
+    {
+      "keywords": ["清爽", "冰爽", "补水", "饮料", "汽水", "保湿", "新鲜"],
+      "concept": "High-Speed Splash Freeze & Macro Condensation（1/4000s 高速水花凝固与微距凝露）",
+      "english_terms": ["high-speed 1/4000s frozen crystal-clear water splash crown", "hyper-crisp macro condensation droplets clinging to chilled surface", "bright backlit translucent liquid glow", "crisp cyan-white refreshing studio palette"],
+      "plain_explanation": "用极高快门定格剔透飞溅的水花，在瓶身布满晶莹冷雾小水珠并从背后打透光线，让人一眼觉得冰凉清爽、极度解渴。"
+    },
+    {
+      "keywords": ["食欲", "好吃", "美食", "烘焙", "咖啡", "热气腾腾", "餐厅"],
+      "concept": "Warm Backlit Steam & Specular Food Glaze（暖调逆光蒸汽与油润高光）",
+      "english_terms": ["warm directional 45-degree backlight illuminating rising aromatic steam", "glistening appetizing oil glaze micro-highlights", "shallow 90mm macro lens depth of field", "rustic dark slate and linen tabletop contrast"],
+      "plain_explanation": "从食物斜后方打暖光把热气照得清清楚楚，用 90mm 微距突出焦脆纹理与诱人光泽，暗色背景把食欲瞬间推到顶峰。"
+    },
+    {
+      "keywords": ["自然", "有机", "极简", "北欧", "环保", "松弛"],
+      "concept": "Travertine Pedestal & Dappled Botanical Shadow（天然洞石展台与植物斑驳树影）",
+      "english_terms": ["sculpted raw travertine stone pedestal", "soft dappled eucalyptus leaf shadow projected across warm plaster wall", "natural morning window light", "organic beige and sage editorial palette"],
+      "plain_explanation": "把产品放在天然纹理的洞石展台上，墙面投射出柔和的植物光影，传达纯净、有机、无添加的高级松弛感。"
+    },
+    {
+      "keywords": ["科技", "数码", "耳机", "手机", "极客", "硬核"],
+      "concept": "Matte-Gloss Reflection & Rim Contour（黑曜石镜面反射与冷冽轮廓勾光）",
+      "english_terms": ["black glossy acrylic tabletop mirror reflection", "precision cool-white rim light tracing chamfered aluminum edges", "dramatic obsidian studio void", "floating levitation hero product angle"],
+      "plain_explanation": "用纯黑镜面台倒映机身，再沿金属倒角精准勾出一道冷白轮廓光，像苹果发布会主视觉一样克制又硬核。"
+    }
+  ],
+  "style_recipes": [
+    {
+      "id": "luxury_beauty_studio",
+      "keywords": ["美妆", "护肤", "香水", "精华", "大牌广告"],
+      "name": "国际高奢美妆商业棚拍",
+      "english_spec": "commercial luxury beauty product photography shot on Hasselblad medium format with 120mm macro lens, razor-sharp glass refraction, tactile mineral surfaces, spotless commercial retouching clarity",
+      "plain_explanation": "模拟哈苏中画幅与 120mm 微距商业棚拍，玻璃折射通透无杂色，质感干净到可以直接当大牌主图。"
+    },
+    {
+      "id": "kinetic_beverage_ad",
+      "keywords": ["饮料", "果汁", "奶茶", "运动", "飞溅"],
+      "name": "高速动态流体广告大片",
+      "english_spec": "high-speed studio commercial tabletop photography, suspended liquid ribbons and ice cubes frozen mid-air, vibrant backlit liquid translucency, punchy editorial color separation",
+      "plain_explanation": "把冰块、果片和液体丝带悬浮定格在半空中，配合背光透射让饮品晶莹剔透，极具点击率。"
+    }
+  ],
+  "fashion_and_wardrobe_lexicon": [],
+  "camera_and_motion_lexicon": [
+    {
+      "id": "macro_slider_orbit",
+      "keywords": ["展示", "360", "细节", "质感", "视频主图"],
+      "term": "Macro Motorized Slider Sweep（微距电控滑轨缓移）",
+      "english_phrase": "ultra-smooth motorized macro slider gliding gently across the product's surface reflections and chamfered details",
+      "plain_explanation": "用电影级微距电控滑轨极其缓慢平稳地掠过产品高光面，让材质、拉丝工艺和玻璃折射自然流动起来。"
+    },
+    {
+      "id": "hero_45_angle",
+      "keywords": ["主图", "构图", "正面", "视角"],
+      "term": "Hero Three-Quarter 15° Low-Angle（英雄产品微仰三四分视角）",
+      "english_phrase": "authoritative 15-degree low-angle three-quarter hero shot giving the product monumental shelf presence",
+      "plain_explanation": "比平视略低 15 度微微仰拍产品，让瓶身或机身显得修长挺拔，自带大牌主角气场。"
+    }
+  ],
+  "anti_patterns": [
+    {
+      "id": "garbled_label_text",
+      "rule": "商业产品图若要求 AI 生成大量细小英文成分表，极易出现乱码鬼画符。",
+      "fix": "锁定简洁的极简包装或留出干净无字瓶身区域以便后期精准贴标。"
+    },
+    {
+      "id": "cluttered_props",
+      "rule": "道具堆砌过多会抢走商品主体视线，显得像廉价拼夕夕背景。",
+      "fix": "最多保留 1 种主材质展台 + 1 种环境光影元素，留足 40% 以上干净呼吸空间。"
+    }
+  ]
+}

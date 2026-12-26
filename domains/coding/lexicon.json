@@ -1,0 +1,65 @@
+{
+  "domain_id": "coding",
+  "domain_name": "软件工程、系统架构与 Vibe Coding",
+  "version": "2.0.0",
+  "description": "将模糊的开发口语需求转化为高杠杆计算机科学、分布式系统与工程架构专业术语",
+  "emotion_to_visual_physics": [
+    {
+      "keywords": ["跑得快", "别被封", "限流", "爬虫", "并发", "防封", "请求太快"],
+      "concept": "Closed-Loop Adaptive Throttling & Token Bucket（闭环自适应节流与令牌桶）",
+      "english_terms": ["adaptive concurrency control (AIMD / TCP Vegas style)", "token bucket rate limiter with jittered exponential backoff", "circuit breaker honoring Retry-After headers", "per-host semaphore isolation"],
+      "plain_explanation": "不用死板的固定 sleep，而是像网络拥塞控制一样根据延迟和 429 状态码动态加速或退避，既吃满吞吐又不触发封禁。"
+    },
+    {
+      "keywords": ["不卡顿", "丝滑", "列表太长", "前端卡", "响应快", "白屏"],
+      "concept": "Windowed Virtualization & Optimistic UI（虚拟滚动与乐观更新）",
+      "english_terms": ["windowed virtual scrolling rendering only visible DOM rows", "optimistic UI mutations with deterministic rollback on failure", "debounced async queries with AbortController cancellation", "Stale-While-Revalidate cache strategy"],
+      "plain_explanation": "屏幕上只渲染眼前可见的那十几行 DOM，操作先秒级响应再后台同步，彻底消灭上万条数据导致的界面卡顿。"
+    },
+    {
+      "keywords": ["不乱", "好维护", "解耦", "扩展性", "重构", "屎山"],
+      "concept": "Hexagonal Ports-and-Adapters Architecture（六边形架构与依赖倒置）",
+      "english_terms": ["hexagonal ports-and-adapters architecture", "strict separation between pure domain IR core and external I/O adapters", "constructor dependency injection", "zero-side-effect unit-testable domain services"],
+      "plain_explanation": "把核心业务逻辑和外部数据库/API 彻底隔离开，换引擎或加功能只需插拔适配器，不用牵一发动全身。"
+    },
+    {
+      "keywords": ["不丢数据", "支付", "重复提交", "并发安全", "扣重", "一致性"],
+      "concept": "Idempotency Keys & Transactional Outbox（幂等键与事务性发件箱）",
+      "english_terms": ["client-generated Idempotency-Key with atomic deduplication table", "optimistic concurrency control via version compare-and-swap (CAS)", "transactional outbox pattern for reliable event publishing", "dead-letter queue (DLQ) with replay tooling"],
+      "plain_explanation": "即使网络抖动用户狂点十次提交，也能保证扣款和消息发送严格只执行一次，彻底杜绝资损和脏数据。"
+    },
+    {
+      "keywords": ["抗高并发", "缓存", "数据库崩", "雪崩", "穿透", "抢购"],
+      "concept": "Singleflight Request Coalescing & Multi-Tier Cache（请求合并防击穿与多级缓存）",
+      "english_terms": ["singleflight in-flight request coalescing to prevent thundering herd", "randomized TTL jitter preventing cache avalanche", "bloom filter guard against cache penetration", "read-through L1 in-memory + L2 Redis hierarchy"],
+      "plain_explanation": "热点数据过期瞬间把一万个相同请求合并成一次查库，用随机过期时间错峰，高并发下数据库稳如泰山。"
+    },
+    {
+      "keywords": ["好排查", "报错找不到", "线上监控", "日志", "定位问题"],
+      "concept": "Structured Observability & Distributed Tracing（结构化日志与分布式链路追踪）",
+      "english_terms": ["structured JSON logging with correlation trace_id propagation", "OpenTelemetry distributed span instrumentation", "RED metrics (Rate, Errors, Duration p95/p99)", "actionable typed domain errors preserving causal stack"],
+      "plain_explanation": "每次请求带唯一 trace_id 贯穿全链路，配合结构化日志与 P99 延迟指标，线上出故障 30 秒精准定位到具体代码行。"
+    },
+    {
+      "keywords": ["别改坏", "测试", "稳健", "边界情况", "验收"],
+      "concept": "Property-Based & Contract Testing（基于属性的模糊测试与契约测试）",
+      "english_terms": ["property-based fuzz testing validating invariants across edge inputs", "consumer-driven API contract tests", "deterministic hermetic integration tests using ephemeral ports", "fail-fast schema validation at system boundaries"],
+      "plain_explanation": "不只测一两个正常用例，而是让机器自动轰炸极端边界输入并校验接口契约，改代码再也不怕偷偷引入回归 Bug。"
+    }
+  ],
+  "style_recipes": [],
+  "fashion_and_wardrobe_lexicon": [],
+  "camera_and_motion_lexicon": [],
+  "anti_patterns": [
+    {
+      "id": "vague_fast_clean",
+      "rule": "不要只对 Coding Agent 说“写得优雅一点、性能高一点”，模型会做无意义的过度抽象。",
+      "fix": "明确指定延迟 SLO、复杂度上界、失败回滚契约与可自动运行的单元测试验收标准。"
+    },
+    {
+      "id": "premature_microservice",
+      "rule": "小团队早期避免盲目拆分微服务，分布式网络开销和运维复杂度会拖垮迭代速度。",
+      "fix": "采用模块化单体（Modular Monolith）+ 清晰内部接口边界，未来需要时再按模块拆出。"
+    }
+  ]
+}

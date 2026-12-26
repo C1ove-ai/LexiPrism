@@ -1,0 +1,42 @@
+{
+  "domain_id": "music_audio",
+  "domain_name": "AI 音乐编曲与声音设计（Suno / Udio）",
+  "version": "1.0.0",
+  "description": "将“悲伤带点燃的古风/适合写代码的BGM/深夜emo爵士”转化为 BPM、器乐编排、和声与混音空间专业术语",
+  "emotion_to_visual_physics": [
+    {
+      "keywords": ["古风", "悲伤", "燃", "仙侠", "侠客", "水浒", "史诗国风"],
+      "concept": "GuZheng & Erhu Lead over Cinematic Taiko（古筝二胡主奏叠加史诗战鼓）",
+      "english_terms": ["expressive solo Erhu and plucked GuZheng melody", "pentatonic minor emotional arc building into thunderous cinematic Taiko war drums and sweeping string ostinato", "96 BPM dramatic dynamic swell", "lush concert-hall reverb"],
+      "plain_explanation": "前奏用凄婉二胡和清脆古筝铺出苍凉东方情绪，副歌瞬间拉起战鼓与宏大弦乐群推高燃点，起承转合极有画面感。"
+    },
+    {
+      "keywords": ["放松", "写代码", "学习", "专注", "治愈", "咖啡馆", "轻音乐"],
+      "concept": "Dusty Lo-Fi Boom-Bap & Warm Rhodes Chords（复古低保真鼓点与温暖电钢琴七和弦）",
+      "english_terms": ["82 BPM laid-back dusty Lo-Fi hip-hop boom-bap groove", "warm Rhodes electric piano jazz seventh chords", "subtle vinyl crackle and gentle rain ambience", "mellow tape-saturated low-pass warmth"],
+      "plain_explanation": "82 拍舒缓复古鼓点配上柔和电钢琴爵士和弦与细微黑胶底噪，不抢注意力又能稳稳托住专注心流。"
+    },
+    {
+      "keywords": ["深夜", "emo", "孤独", "爵士", "微醺", "酒吧", "怀旧"],
+      "concept": "Late-Night Noir Jazz & Intimate Breathy Vocal（午夜黑色爵士与贴耳气声）",
+      "english_terms": ["68 BPM smoky late-night noir jazz ballad", "muted Miles-style trumpet sigh, brushed snare drums, upright walking bass", "intimate close-mic breathy vocal with lush plate reverb", "warm analog tube saturation"],
+      "plain_explanation": "用弱音小号、鼓刷轻扫军鼓、低沉原声贝斯和极近距离的温柔气声，一秒把听众拉进雨夜微醺的爵士酒馆。"
+    },
+    {
+      "keywords": ["赛博", "科技", "开车", "夜跑", "炫酷电子", "燃"],
+      "concept": "Sidechain Dark Synthwave & Analog Arpeggios（侧链暗黑合成器波与模拟琶音）",
+      "english_terms": ["118 BPM driving dark cyberpunk synthwave", "pulsing sidechain-compressed Juno analog bassline", "crystalline retro arpeggiated synths and punchy gated-reverb snare", "wide stereo sci-fi atmospheric pads"],
+      "plain_explanation": "118 拍强劲推进的复古电子低音叠加脉冲感侧链呼吸节奏和宏大合成器铺底，夜跑或科幻视频配乐直接起飞。"
+    }
+  ],
+  "style_recipes": [],
+  "fashion_and_wardrobe_lexicon": [],
+  "camera_and_motion_lexicon": [],
+  "anti_patterns": [
+    {
+      "id": "missing_tempo_and_dynamics",
+      "rule": "只写“好听的伤感音乐”不给 BPM 速度、主奏乐器和段落起伏，AI 音乐容易平淡如电梯配乐。",
+      "fix": "明确指定 BPM、核心主奏乐器、鼓组律动和 Verse → Chorus 的动态爆发层次。"
+    }
+  ]
+}

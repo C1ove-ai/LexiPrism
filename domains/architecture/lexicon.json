@@ -1,0 +1,58 @@
+{
+  "domain_id": "architecture",
+  "domain_name": "建筑、室内空间与环境渲染",
+  "version": "1.0.0",
+  "description": "将“温馨原木风/高级侘寂/未来美术馆”转化为建筑摄影矫正透视、材质纹理与自然采光专业术语",
+  "emotion_to_visual_physics": [
+    {
+      "keywords": ["侘寂", "极简", "安静", "素雅", "高级灰", "微水泥"],
+      "concept": "Wabi-Sabi Microcement & Indirect Cove Lighting（侘寂微水泥与暗藏洗墙漫射光）",
+      "english_terms": ["hand-troweled matte beige microcement walls", "warm 2700K indirect architectural cove lighting grazing textured plaster", "raw honed travertine and weathered elm wood accents", "soft serene shadow gradients"],
+      "plain_explanation": "用手工批刮质感的哑光微水泥墙面，搭配 2700K 暖色暗藏灯带擦亮墙面肌理，呈现高级安静的侘寂空间感。"
+    },
+    {
+      "keywords": ["未来", "美术馆", "雕塑感", "流线", "扎哈", "先锋建筑"],
+      "concept": "Parametric Fluid Concrete & Skylight Geometry（参数化流线表皮与天窗几何光影）",
+      "english_terms": ["sweeping parametric fluid white architectural concrete curves", "dramatic geometric oculus skylight casting razor-sharp sunbeams", "reflective terrazzo gallery flooring", "monumental human-scale reference silhouettes"],
+      "plain_explanation": "用连贯流动的参数化曲面结构配合顶部几何天窗射入的强烈太阳光柱，在地面拉出极具雕塑感的明暗线条。"
+    },
+    {
+      "keywords": ["温馨", "原木", "日系家装", "客厅", "治愈家居", "阳光"],
+      "concept": "Nordic-Japandi Warm Oak & Morning Fenestration（日式北欧原木与落地窗斜阳）",
+      "english_terms": ["warm natural white oak millwork and linen upholstery", "low-angle morning sunlight streaming through floor-to-ceiling timber louvers", "soft global illumination bounce light", "lush indoor olive tree foliage shadow"],
+      "plain_explanation": "以温润白橡木和亚麻织物为主材，让清晨低角度阳光透过木百叶洒进室内，地板上自然铺开柔软的温暖光斑。"
+    },
+    {
+      "keywords": ["粗野", "工业", "安藤忠雄", "清水混凝土", "硬朗"],
+      "concept": "Board-Formed Raw Concrete & Dramatic Slit Light（清水混凝土与缝隙圣光）",
+      "english_terms": ["authentic board-formed exposed concrete with crisp tie-rod holes", "narrow architectural light slit slicing across dark interior volume", "tranquil reflecting pool amplifying daylight bounce", "austere monumental geometry"],
+      "plain_explanation": "保留真实木模纹理和对拉螺栓孔的清水混凝土，靠一道狭长采光缝劈开黑暗空间，充满安藤忠雄式的建筑诗意。"
+    }
+  ],
+  "style_recipes": [
+    {
+      "id": "archdaily_editorial",
+      "keywords": ["建筑摄影", "效果图", "实景", "杂志", "渲染"],
+      "name": "ArchDaily 级建筑摄影写实渲染",
+      "english_spec": "editorial architectural photography in the style of ArchDaily, shot on 24mm tilt-shift lens with strictly vertical parallel lines (two-point perspective correction), physically based Corona/V-Ray global illumination, authentic micro-imperfections",
+      "plain_explanation": "用移轴镜头严格校正建筑竖直线不歪斜，还原顶级建筑摄影杂志的真实自然光与材质微瑕。"
+    }
+  ],
+  "fashion_and_wardrobe_lexicon": [],
+  "camera_and_motion_lexicon": [
+    {
+      "id": "tilt_shift_arch",
+      "keywords": ["室内", "建筑", "全景", "透视"],
+      "term": "24mm Tilt-Shift Two-Point Perspective（24mm 移轴两点矫正透视）",
+      "english_phrase": "24mm architectural tilt-shift lens maintaining perfectly straight vertical lines without wide-angle distortion",
+      "plain_explanation": "广角拍室内最怕墙柱歪斜倒塌，移轴两点透视能让所有垂直线条笔直挺拔，瞬间拥有大刊建筑摄影感。"
+    }
+  ],
+  "anti_patterns": [
+    {
+      "id": "plastic_cg_flatness",
+      "rule": "效果图如果所有墙面和地板都过于光滑反光，会显得像廉价地产 3D 塑料图。",
+      "fix": "必须指定哑光粗糙度差异（Roughness variation）、织物褶皱与自然环境光漫反射。"
+    }
+  ]
+}

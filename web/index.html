@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiPrism — 领域意图编译器</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L21 19H3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 3V19M7.5 11L16.5 11" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="brand-meta">
+        <div class="brand-title">
+          LexiPrism
+          <span class="version-chip">v1.0</span>
+        </div>
+        <div class="brand-sub">Intent Compiler · 口语需求 → Domain IR → 多引擎专业指令</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="domain-picker-wrap">
+        <span class="control-label">领域</span>
+        <select id="domainSelect" class="domain-select" aria-label="选择专业领域包"></select>
+      </div>
+
+      <button id="openLexiconBtn" class="btn btn-glass" title="浏览与搜索当前领域的专业词条">
+        <span>专业词库</span>
+        <span id="lexiconCountPill" class="mini-pill">--</span>
+      </button>
+
+      <div class="divider-v"></div>
+
+      <div class="segmented" id="themeSelector" title="切换明暗主题">
+        <button class="seg-btn active" data-theme="light">浅色</button>
+        <button class="seg-btn" data-theme="dark">暗黑</button>
+      </div>
+
+      <div class="segmented" id="taskTypeSelector" title="目标模态">
+        <button class="seg-btn active" data-type="auto">自动</button>
+        <button class="seg-btn" data-type="video">视频</button>
+        <button class="seg-btn" data-type="image">图片</button>
+      </div>
+
+      <button id="openSettingsBtn" class="status-pill" title="配置或热切换大模型 API">
+        <span id="statusDot" class="status-dot dot-demo"></span>
+        <span id="modeBadge">离线 Demo</span>
+        <span class="status-gear">⚙</span>
+      </button>
+
+      <button id="newSessionBtn" class="btn btn-subtle">＋ 新创作</button>
+    </div>
+  </header>
+
+  <nav class="pipeline-bar" aria-label="意图编译管线阶段">
+    <div class="stepper" id="pipelineStepper">
+      <div class="step" data-step="1"><span class="step-num">01</span><span class="step-name">意图诊断</span></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2"><span class="step-num">02</span><span class="step-name">词库召回</span></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3"><span class="step-num">03</span><span class="step-name">Domain IR</span></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4"><span class="step-num">04</span><span class="step-name">方言编译</span></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="5"><span class="step-num">05</span><span class="step-name">保真质检</span></div>
+    </div>
+    <div id="pipelineTelemetry" class="telemetry">就绪 · 等待输入</div>
+  </nav>
+
+  <main class="workspace">
+    <section class="pane pane-left">
+      <div class="pane-head">
+        <div class="pane-title">
+          <span class="pane-dot"></span>
+          <h2>创作对话与多轮增量返修</h2>
+        </div>
+        <div class="pane-actions">
+          <button id="undoBtn" class="btn btn-xs btn-glass" disabled>↶ 撤销回滚</button>
+        </div>
+      </div>
+
+      <div id="conversationFeed" class="feed">
+        <div id="welcomeHero" class="hero-card">
+          <div class="hero-eyebrow">LEXIPRISM · INTENT COMPILER</div>
+          <h1>把口语化的灵感，<br/>折射编译为精准的专业指令</h1>
+          <p class="hero-desc">
+            输入自然口语需求，自动补齐垂直行业正交维度并映射为可执行专业术语，同步输出<strong>多引擎专业指令</strong>与<strong>通俗效果预告及术语对照表</strong>；后续返修仅增量更新受影响维度，其余设定锁定不变。
+          </p>
+
+          <div class="showcase-header">
+            <span>快速试跑示例</span>
+            <span id="showcaseDomainHint" class="showcase-hint">当前领域：AIGC</span>
+          </div>
+          <div id="presetGrid" class="preset-grid"></div>
+        </div>
+      </div>
+
+      <div class="composer-shell">
+        <div id="quickChips" class="quick-chips hidden">
+          <span class="chip-prefix">快捷返修</span>
+          <button class="chip" data-text="衣服的设计可以参考巴黎时装秀和名牌设计">巴黎高定剪裁</button>
+          <button class="chip" data-text="不要那么孤单，改成夕阳温暖治愈的感觉">夕阳温暖治愈</button>
+          <button class="chip" data-text="镜头改成缓慢推近看人物表情">缓慢推近特写</button>
+          <button class="chip" data-text="换成武松双戒刀">换武松双刀</button>
+          <button class="chip" data-text="纯黑白不要彩色">极简纯黑白</button>
+          <button class="chip" data-text="时长改成8秒，再加一点细雨">8秒 + 细雨</button>
+        </div>
+
+        <div class="composer-box">
+          <textarea
+            id="promptInput"
+            rows="3"
+            placeholder="输入你的口语化画面或任务需求（Enter 发送 · Shift+Enter 换行）..."
+          ></textarea>
+          <div class="composer-footer">
+            <span id="composerHint" class="composer-hint">首轮生成将建立 v1 基准 IR</span>
+            <button id="sendBtn" class="btn btn-primary">
+              <span id="sendBtnLabel">开始编译</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane pane-right">
+      <div class="pane-head">
+        <div class="version-header">
+          <h2>编译产物与通俗解释</h2>
+          <div id="versionPills" class="version-pills"></div>
+        </div>
+        <div class="pane-actions">
+          <button id="exportBtn" class="btn btn-xs btn-emerald" disabled>✓ 定稿并导出</button>
+        </div>
+      </div>
+
+      <div id="emptyRightState" class="empty-inspector">
+        <div class="empty-orb">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L21 19H3L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 3V19" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3>等待生成第一份 Domain IR</h3>
+        <p>在左侧输入需求或点击示例，这里将同步展示多引擎专业指令、通俗预告、可交互术语卡片与保真质检评分。</p>
+        <div class="empty-metrics">
+          <div><strong id="statDomains">6</strong><span>垂直行业领域包</span></div>
+          <div><strong id="statTerms">90+</strong><span>精选专业词条</span></div>
+          <div><strong>4</strong><span>目标模型编译方言</span></div>
+        </div>
+      </div>
+
+      <div id="resultContainer" class="inspector-scroll hidden">
+        <div class="telemetry-card">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 44 44">
+              <circle class="gauge-bg" cx="22" cy="22" r="18"></circle>
+              <circle id="gaugeArc" class="gauge-arc" cx="22" cy="22" r="18"></circle>
+            </svg>
+            <div class="gauge-val" id="gaugeScore">--</div>
+          </div>
+          <div class="telemetry-info">
+            <div class="telemetry-top">
+              <span id="driftStatusTag" class="drift-pill drift-pass">DRIFT GUARD PASS</span>
+              <span id="metaPills" class="meta-pills"></span>
+            </div>
+            <div id="driftCoverageText" class="telemetry-note"></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="section-tag tag-gold">PART 01 · 给 AI 的专业指令</span>
+              <span id="wordCountBadge" class="mono-stat"></span>
+            </div>
+            <div class="dialect-tabs" id="dialectTabs">
+              <button class="dtab active" data-tab="t2v">T2V 视频</button>
+              <button class="dtab" data-tab="dual">双段 Keyframe + I2V</button>
+              <button class="dtab" data-tab="t2i">T2I 单帧</button>
+              <button class="dtab" data-tab="ir">IR JSON</button>
+            </div>
+          </div>
+
+          <div id="promptOutputArea" class="prompt-area"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <span class="section-tag tag-emerald">PART 02 · 通俗解释与术语对照</span>
+            <span class="card-tip">点击术语卡片上的「调整」可定点返修</span>
+          </div>
+
+          <div class="preview-quote">
+            <div class="mini-kicker">画面成片预告</div>
+            <p id="plainPreviewText"></p>
+          </div>
+
+          <div class="mini-kicker" style="margin-top: 18px;">核心高杠杆专业术语对照（行话 ↔ 大白话）</div>
+          <div id="termsGrid" class="terms-grid"></div>
+
+          <div id="assumptionsBox" class="info-strip strip-muted hidden">
+            <div class="mini-kicker">自动补全的默认设定（随时可在左侧修改）</div>
+            <ul id="assumptionsList"></ul>
+          </div>
+
+          <div id="warningsBox" class="info-strip strip-warn hidden">
+            <div class="mini-kicker">防崩坏与动态预算提示</div>
+            <ul id="warningsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="lexiconDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">专业领域词库</h3>
+          <p id="drawerSub" class="drawer-sub"></p>
+        </div>
+        <button id="closeDrawerBtn" class="btn btn-xs btn-glass">✕ 关闭</button>
+      </div>
+      <div class="drawer-search-bar">
+        <input id="lexiconSearchInput" type="text" placeholder="搜索大白话关键词或英文术语（如：高定、水墨、透视、限流、侘寂）..." />
+      </div>
+      <div id="drawerContent" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3>模型 API 配置</h3>
+          <p>兼容任意 OpenAI-Compatible 接口，保存后立即生效</p>
+        </div>
+        <button id="closeSettingsBtn" class="btn btn-xs btn-glass">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="provider-row">
+          <button class="btn btn-xs btn-subtle provider-btn" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+          <button class="btn btn-xs btn-subtle provider-btn" data-url="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+          <button class="btn btn-xs btn-subtle provider-btn" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-plus">通义千问</button>
+          <button class="btn btn-xs btn-subtle provider-btn" data-url="http://localhost:11434/v1" data-model="qwen2.5:14b" data-key="ollama">本地 Ollama</button>
+        </div>
+
+        <label class="field">
+          <span>Base URL</span>
+          <input id="cfgBaseUrl" type="text" placeholder="https://api.deepseek.com/v1" />
+        </label>
+        <label class="field">
+          <span>Model 名称</span>
+          <input id="cfgModel" type="text" placeholder="deepseek-chat" />
+        </label>
+        <label class="field">
+          <span>API Key（仅存本机进程内存，不写入磁盘或第三方）</span>
+          <input id="cfgApiKey" type="password" placeholder="sk-..." />
+        </label>
+        <label class="check-row">
+          <input id="cfgUseDemo" type="checkbox" />
+          <span>使用内置离线 Demo 引擎（零 Token 消耗）</span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button id="saveSettingsBtn" class="btn btn-primary">保存并生效</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

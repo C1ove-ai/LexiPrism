@@ -1,0 +1,62 @@
+{
+  "domain_id": "ui_design",
+  "domain_name": "UI / UX 界面与前端视觉设计系统",
+  "version": "1.0.0",
+  "description": "面向 Vibe Coding 与产品设计：将“高颜值/像苹果/炫酷暗黑/清爽不乱”翻译为顶级设计系统与 CSS/动效工程术语",
+  "emotion_to_visual_physics": [
+    {
+      "keywords": ["高级暗黑", "像Linear", "极客", "科技感", "酷炫后台", "仪表盘"],
+      "concept": "Linear-Style Obsidian Surface & 1px Hairline Border（黑曜石分层与极细内高光描边）",
+      "english_terms": ["layered obsidian dark surfaces (#0B0D12 -> #141720)", "1px rgba(255,255,255,0.08) hairline borders with top inner specular edge", "subtle ambient radial gradient glow behind hero card", "high-contrast tabular numerals for telemetry metrics"],
+      "plain_explanation": "绝不用刺眼的纯黑配粗白线，而是用微差深灰阶分层、极细半透明描边、顶部 1 像素微高光和等宽数字字体，瞬间做出 Linear/Vercel 级质感。"
+    },
+    {
+      "keywords": ["清爽", "像苹果", "干净", "极简", "现代", "有呼吸感"],
+      "concept": "Bento Grid & Generous Whitespace Rhythm（便当盒网格与 8pt 呼吸留白）",
+      "english_terms": ["modular Bento Grid card layout", "strict 8px spatial rhythm with generous padding", "subtle frosted glassmorphism backdrop-filter blur", "crisp typographic hierarchy with tight display tracking"],
+      "plain_explanation": "把杂乱信息装进错落有致的便当盒卡片网格里，严格按 8px 倍数留足边距和行距，页面立刻干净高级得像苹果官网。"
+    },
+    {
+      "keywords": ["丝滑", "交互好", "灵动", "微动效", "不生硬"],
+      "concept": "Spring-Physics Micro-Interactions（弹簧物理曲线微动效）",
+      "english_terms": ["cubic-bezier spring easing micro-interactions", "subtle 1px hover lift with border luminance transition", "optimistic state feedback and skeleton shimmer loading", "respect prefers-reduced-motion accessibility"],
+      "plain_explanation": "按钮悬浮、卡片切换和弹窗出现都带轻微弹簧阻尼与描边微亮，杜绝生硬瞬间跳变，用起来顺手得像原生桌面软件。"
+    },
+    {
+      "keywords": ["专业", "清晰", "好读", "数据多", "不眼花"],
+      "concept": "Swiss Editorial Grid & Progressive Disclosure（瑞士排版网格与渐进披露）",
+      "english_terms": ["Swiss typographic visual hierarchy (3 clear weight tiers)", "progressive disclosure hiding secondary controls in drawers/modals", "WCAG AA compliant contrast ratios", "semantic status badges with muted surface tints"],
+      "plain_explanation": "严格控制视觉层级，主路径放眼前、低频设置收进弹窗或抽屉，状态标签用柔和低饱和底色，信息再多也不眼花。"
+    }
+  ],
+  "style_recipes": [
+    {
+      "id": "editorial_dark_studio",
+      "keywords": ["暗黑", "工作室", "创意工具", "AI产品"],
+      "name": "Obsidian Creative Studio（黑曜石创意工坊风）",
+      "english_spec": "dark editorial creative studio UI combining obsidian charcoal canvas, subtle film-grain dot grid, warm amber-gold primary CTA accent, crisp 1px glass borders, and dual-pane live inspector workspace",
+      "plain_explanation": "深炭黑胶片底色搭配温暖琥珀金核心按钮和极细描边双栏工作台，避免烂大街的蓝紫渐变 AI 模板脸。"
+    },
+    {
+      "id": "swiss_light_saas",
+      "keywords": ["浅色", "白色", "效率工具", "文档", "Notion"],
+      "name": "Swiss Minimalist Light SaaS（瑞士极简浅色效率风）",
+      "english_spec": "crisp Swiss minimalist light UI using warm alabaster canvas (#FAF9F6), ultra-subtle hairline dividers, ink-black typography, monochrome icons, and restrained accent highlights",
+      "plain_explanation": "用带一点温度的米白纸感底色代替刺眼纯白，配合极简黑字和克制点缀色，长时间使用极其护眼高级。"
+    }
+  ],
+  "fashion_and_wardrobe_lexicon": [],
+  "camera_and_motion_lexicon": [],
+  "anti_patterns": [
+    {
+      "id": "ai_slop_purple_gradient",
+      "rule": "避免无脑使用饱和度过高的蓝紫渐变按钮、大圆角霓虹发光阴影和居中三栏卡片模板（典型 AI 味网页）。",
+      "fix": "改用低饱和精致底色、克制单主色 + 极细 1px 描边 + 不对称高信息密度工作台布局。"
+    },
+    {
+      "id": "rainbow_badge_overload",
+      "rule": "禁止同一屏堆满红橙黄绿青蓝紫七彩标签，会严重破坏视觉焦点。",
+      "fix": "全站语义色收敛在 2~3 个（主强调色、成功色、告警色），其余一律用中性灰阶。"
+    }
+  ]
+}

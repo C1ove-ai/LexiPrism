@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lexiprism"
+version = "1.0.0"
+description = "A domain-aware intent compiler that refracts plain-language ideas into structured Domain IR, engine-specific prompts, and human-readable explanations with locked incremental revisions."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["aigc", "intent-compiler", "prompt-engineering", "domain-ir", "agent-skill"]
+
+[project.scripts]
+lexiprism-web = "web_app:main"
+lexiprism-cli = "cli:main"
