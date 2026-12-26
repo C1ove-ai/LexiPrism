@@ -33,14 +33,18 @@ flowchart LR
 
 ---
 
-## 效果对比（Before vs. After）
+## 样本展示（Showcase）
 
-对比素材存放于 [`assets/showcase/`](./assets/showcase/)：
+以下两段样本均为使用 **LexiPrism 仅经过一轮 Prompt 优化**后，通过 **Kling 4.5 Preview** 直接生成的 **5s · 480p** 实测样本视频：
 
-| 场景 | 原始口语输入 | 原始输入直出（Before） | LexiPrism 编译输出（After） |
-| :--- | :--- | :---: | :---: |
-| **图片 T2I · 多轮返修**<br>山海经白泽 × 日漫 × 巴黎高定 | *“白泽拟人女生，日系漫画风，现代时尚前卫，强透视冲击力”* + 返修：*“衣服参考巴黎时装秀和名牌设计”* | *(待补充)* | *(待补充)* |
-| **视频 T2V / I2V · 水墨动作**<br>水浒传 2D 水墨特效打斗 | *“水浒传人物，2d水墨风，炫酷特效打斗”* | *(待补充)* | *(待补充)* |
+| 样本 | 原始口语输入 | 生成规格 | 视频文件 |
+| :--- | :--- | :--- | :--- |
+| **Demo 1 · 2D 水墨山崖激斗** | *“水浒传人物，2d水墨风，炫酷特效打斗”* | Kling 4.5 Preview · 5s · 480p（仅一轮优化） | [`assets/showcase/demo1.mp4`](./assets/showcase/demo1.mp4) |
+| **Demo 2 · 风雪山神庙水墨长枪破空斩** | *“水浒传人物，2d水墨风，炫酷特效打斗”* | Kling 4.5 Preview · 5s · 480p（仅一轮优化） | [`assets/showcase/demo2.mp4`](./assets/showcase/demo2.mp4) |
+
+<video src="https://github.com/C1ove-ai/LexiPrism/raw/main/assets/showcase/demo1.mp4" controls width="100%"></video>
+
+<video src="https://github.com/C1ove-ai/LexiPrism/raw/main/assets/showcase/demo2.mp4" controls width="100%"></video>
 
 ---
 

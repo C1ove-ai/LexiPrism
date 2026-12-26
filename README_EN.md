@@ -8,6 +8,21 @@ English | [简体中文](./README.md)
 
 ---
 
+## Showcase
+
+Both 5s 480p sample videos below were generated with **Kling 4.5 Preview** after **a single round of LexiPrism prompt compilation** from a rough one-line description:
+
+| Sample | Raw Input | Generation Spec | Video |
+| :--- | :--- | :--- | :--- |
+| **Demo 1 · 2D Ink-Wash Cliff Clash** | *"Water Margin character, 2D ink-wash style, cool VFX fight"* | Kling 4.5 Preview · 5s · 480p (1 round) | [`assets/showcase/demo1.mp4`](./assets/showcase/demo1.mp4) |
+| **Demo 2 · Snowy Temple Ink-Wash Spear Sweep** | *"Water Margin character, 2D ink-wash style, cool VFX fight"* | Kling 4.5 Preview · 5s · 480p (1 round) | [`assets/showcase/demo2.mp4`](./assets/showcase/demo2.mp4) |
+
+<video src="https://github.com/C1ove-ai/LexiPrism/raw/main/assets/showcase/demo1.mp4" controls width="100%"></video>
+
+<video src="https://github.com/C1ove-ai/LexiPrism/raw/main/assets/showcase/demo2.mp4" controls width="100%"></video>
+
+---
+
 ## Key Capabilities
 
 - **Compiler Architecture (`IntentIR` + Target-Model Compilers)**: Separates domain semantics from model-specific prompt syntax. Automatically splits animations into a static `Keyframe Prompt` (`t=0s`) and a delta-only `I2V Motion Prompt` to minimize character drift.
