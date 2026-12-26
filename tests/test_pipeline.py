@@ -150,7 +150,8 @@ class TestWebStudioAPI(unittest.TestCase):
             self.assertEqual(resp.status, 200)
             html = resp.read().decode("utf-8")
             self.assertIn("LexiPrism", html)
-            self.assertIn('data-theme="light"', html)
+            self.assertIn('lang="en" data-theme="light"', html)
+            self.assertIn("id=\"langSelector\"", html)
 
         status = self._request_json("/api/status")
         self.assertEqual(status["name"], "LexiPrism")

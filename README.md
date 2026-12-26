@@ -1,48 +1,46 @@
 # LexiPrism
 
-> **不是又一个“Prompt 润色器”，而是一个「意图编译器（Intent Compiler）」——把外行的模糊灵感编译为可控的领域中间表示（Domain IR）与多引擎可执行指令，并用大白话 Diff 支撑多轮精准返修。**
+> **Not just another prompt polisher — a Domain-Aware Intent Compiler that compiles rough, plain-language ideas into a controllable Domain IR (`IntentIR`) and engine-specific prompts, backed by plain-language diffs for locked multi-round revisions.**
 
-LexiPrism 将口语化、模糊的自然语言想法，折射编译为**模型无关的领域中间表示（`IntentIR`）**，输出**多引擎可执行专业指令（T2V / 双段 Keyframe+I2V / T2I）**与**通俗画面预告及术语对照表**，并支持**锁定未提及维度的多轮精准增量返修**。
+LexiPrism refracts rough, plain-language ideas into a **model-agnostic Domain IR (`IntentIR`)**, compiles **engine-specific professional prompts (`T2V`, decoupled `Keyframe + I2V`, `T2I`)** alongside **human-readable visual previews and terminology glossaries**, and supports **locked multi-round incremental revisions**.
 
-[English](./README_EN.md) | 简体中文
+English | [简体中文](./README_ZH.md)
 
 ---
 
-## 核心创新与开源贡献
+## Core Innovations & Contributions
 
-相较于“单轮调大模型润色文本”的传统提示词工具，LexiPrism 在架构、交互、语义转译、工程护栏与交付形态上提出了 5 项核心范式升级：
-
-| 对比维度 | 现有主流工具的痛点 | LexiPrism 的核心创新与贡献 |
+| Dimension | Conventional Prompt Optimizers | LexiPrism |
 | :--- | :--- | :--- |
-| **1. 架构范式**<br>*(核心壁垒)* | 大白话直接生成一整段英文，与单一模型强耦合；换一个引擎或切图生视频工作流即失效。 | **编译器解耦架构（`IntentIR` + `Target-Model Compiler`）**：前端将口语需求重构为模型无关的结构化 `IntentIR`，后端按目标引擎方言精准编译（特别是**双段动画流自动拆分**：Keyframe 剔除未来动作，I2V Motion 仅输出变化量 Delta，解决图生视频重绘变脸痛点）。 |
-| **2. 交互范式**<br>*(产品体验)* | 单轮黑盒输出大量外行看不懂的英文；微调一处后整段重写，导致画风与角色漂移。 | **双栏可逆解释 + 槽位级“锁定式增量返修”**：同步输出“给 AI 的专业指令”与“给用户的通俗预告 + 行话对照表”；多轮返修仅 Patch 受影响维度、锁定未提及维度、显式输出 **Diff** 并支持一键回滚，把抽卡变成可控的“导演监制”。 |
-| **3. 语义转译**<br>*(质量上限)* | 易堆砌 `8k`、`masterpiece`、`cinematic`、`epic` 等旧式无效标签或空洞情绪词，现代视频模型难以响应。 | **物理化转译（Physically Grounded Compilation）+ 咒语清洗**：强制将抽象情绪词翻译为“摄影机或渲染引擎可执行的视觉物理现象”（景别比例、负空间、次级运动、冲击帧、高定剪裁面料），并自动剥离旧式低信噪比标签。 |
-| **4. 工程护栏**<br>*(降低废片率)* | 缺乏物理常识与动态预算校验，常在 5 秒单镜头内塞入互斥运镜或复杂多人缠斗导致畸变崩坏。 | **动态预算与保真度守门员（Motion Budget & Drift Guard）**：通过 `intent_lock` 防语义漂移，在输出前拦截互斥运镜、动作超载与缺少角色一致性锚点的问题。 |
-| **5. 交付形态**<br>*(生态复用)* | 局限于零散聊天提示词片段，或重型闭源 SaaS。 | **零依赖三形态一体**：同一套方法论与 6 大可插拔行业词库，开箱即提供**本地可视化 Web 工作台**、**交互式 Python CLI/SDK**（兼容任意 OpenAI 接口及本地 Ollama）与**标准 Agent Skill (`SKILL.md`)**，可直接挂载至各类 Coding / Creative Agent。 |
+| **1. Architecture** | Rewrite raw text directly into a single monolithic prompt tightly coupled to one model. | **Compiler Architecture (`IntentIR` + `Target-Model Compiler`)**: Decouples structured domain intent (`IntentIR`) from engine dialects, including automatic **Dual-Stage Animation Splitting** (static `Keyframe` at `t=0s` + delta-only `I2V Motion` prompt to prevent character drift). |
+| **2. Interaction** | Single-turn black-box output; tweaking one detail often rewrites and drifts the entire style. | **Reversible Dual-View + Locked Incremental Revision**: Outputs both AI-ready prompts and plain-language previews/glossaries; follow-up edits patch only targeted slots, lock untouched dimensions, show explicit **Diffs**, and support instant rollback. |
+| **3. Semantic Translation** | Prone to stuffing legacy low-signal tags (`8k`, `masterpiece`, `epic`) ignored by modern video models. | **Physically Grounded Compilation + Buzzword Sanitizer**: Translates abstract moods into photographable visual physics (framing scale, negative space, secondary motion, sakuga impact frames, architectural tailoring) while stripping legacy tag bloat. |
+| **4. Guardrails** | No motion budget or conflict validation, causing distorted limbs or conflicting camera moves in 5s clips. | **Motion Budget & Drift Guard**: Protects core intent via `intent_lock` and validates camera conflicts, single-shot motion budgets, and subject consistency anchors before output. |
+| **5. Delivery** | Scattered chat snippets or heavy closed SaaS platforms. | **Zero-Dependency Triple Interface**: Ships the same core engine and 6 pluggable domain packs as a **Local Web Studio**, **Interactive CLI/SDK** (any OpenAI-compatible API or local Ollama), and portable **Agent Skill (`SKILL.md`)**. |
 
-### 编译管线
+### Compilation Pipeline
 
 ```mermaid
 flowchart LR
-    A["口语化需求"] --> B["01 意图诊断 & 双模态路由"]
-    B --> C["02 领域词库召回<br/>domains/*/lexicon.json"]
-    C --> D["03 Domain IR 重构<br/>IntentIR"]
-    D --> E["04 多引擎方言编译<br/>T2V / Keyframe+I2V / T2I"]
-    E --> F["05 保真与预算质检<br/>Drift Guard"]
-    F --> G["专业指令 + 通俗解释"]
-    G -- "锁定式增量返修 + Diff" --> D
+    A["Plain-Language Idea"] --> B["01 Intent Diagnosis & Modality Router"]
+    B --> C["02 Domain Lexicon Recall<br/>domains/*/lexicon.json"]
+    C --> D["03 Domain IR Refraction<br/>IntentIR"]
+    D --> E["04 Target-Model Compiler<br/>T2V / Keyframe+I2V / T2I"]
+    E --> F["05 Motion Budget & Drift Guard"]
+    F --> G["AI-Ready Prompts + Plain Explanation"]
+    G -- "Locked Incremental Revision + Diff" --> D
 ```
 
 ---
 
-## 样本展示（Showcase）
+## Showcase
 
-以下两段样本均为使用 **LexiPrism 仅经过一轮 Prompt 优化**后，通过 **Kling 4.5 Preview** 直接生成的 **5s · 480p** 实测样本视频：
+Both 5s 480p sample videos below were generated with **Kling 4.5 Preview** after **a single round of LexiPrism prompt compilation** from a rough one-line description:
 
-| 样本 | 原始口语输入 | 生成规格 | 视频文件 |
+| Sample | Raw Input | Generation Spec | Video |
 | :--- | :--- | :--- | :--- |
-| **Demo 1 · 2D 水墨山崖激斗** | *“水浒传人物，2d水墨风，炫酷特效打斗”* | Kling 4.5 Preview · 5s · 480p（仅一轮优化） | [`assets/showcase/demo1.mp4`](./assets/showcase/demo1.mp4) |
-| **Demo 2 · 风雪山神庙水墨长枪破空斩** | *“水浒传人物，2d水墨风，炫酷特效打斗”* | Kling 4.5 Preview · 5s · 480p（仅一轮优化） | [`assets/showcase/demo2.mp4`](./assets/showcase/demo2.mp4) |
+| **Demo 1 · 2D Ink-Wash Cliff Clash** | *"Water Margin character, 2D ink-wash style, cool VFX fight"* | Kling 4.5 Preview · 5s · 480p (1 round) | [`assets/showcase/demo1.mp4`](./assets/showcase/demo1.mp4) |
+| **Demo 2 · Snowy Temple Ink-Wash Spear Sweep** | *"Water Margin character, 2D ink-wash style, cool VFX fight"* | Kling 4.5 Preview · 5s · 480p (1 round) | [`assets/showcase/demo2.mp4`](./assets/showcase/demo2.mp4) |
 
 <video src="https://github.com/C1ove-ai/LexiPrism/raw/main/assets/showcase/demo1.mp4" controls width="100%"></video>
 
@@ -50,57 +48,52 @@ flowchart LR
 
 ---
 
-## 快速开始
+## Quickstart
 
-核心代码基于 **Python 3.10+ 标准库** 实现，无需安装第三方依赖。
+Built purely on **Python 3.10+ standard library** with zero external dependencies.
 
-### 1. 本地可视化 Web 工作台
-
+### 1. Local Web Studio (Recommended)
 ```bash
 python web_app.py
 ```
+Opens `http://127.0.0.1:8765`:
+- Defaults to **Editorial Light** theme & **English UI**, with instant one-click **Light / Dark** and **EN / 中文** toggles;
+- Runs out-of-the-box in **Offline Demo Mode** with no API key required;
+- Click **⚙** in the top bar to hot-configure any OpenAI-compatible API (DeepSeek, OpenAI, Qwen, local Ollama, etc.) in memory without restarting.
 
-默认打开 `http://127.0.0.1:8765`：
-- 内置 **浅色 / 暗黑** 双主题切换；
-- 无需 API Key 即可使用内置离线 Demo 引擎体验完整首轮编译、多轮 Diff 返修、版本回滚、词库检索与导出；
-- 点击右上角 **⚙** 可热配置任意 OpenAI-Compatible 接口（DeepSeek、OpenAI、通义千问、本地 Ollama 等），仅保存在本地进程内存中。
-
-### 2. 交互式命令行（CLI）
-
+### 2. Interactive CLI
 ```bash
-# 离线 Demo 模式
+# Offline demo mode
 python cli.py --demo
 
-# 接入外部大模型（复制 .env.example 为 .env 并填写 LLM_API_KEY）
+# Real LLM API (copy .env.example to .env and set LLM_API_KEY)
 python cli.py
 ```
+Interactive commands: `/mode t2v | dual | t2i | all`, `/undo`, `/ir`, `/history`, `/export`, `ok` / `/done`.
 
-常用交互命令：`/mode t2v | dual | t2i | all`、`/undo`、`/ir`、`/history`、`/export`、`满意`。
-
-### 3. 作为 Agent Skill 使用
-
-标准技能包位于 [`skills/lexiprism/`](./skills/lexiprism/)，可直接复制到对应 Agent 的 skills 目录加载使用。
+### 3. Portable Agent Skill
+Copy [`skills/lexiprism/`](./skills/lexiprism/) into your agent's skills directory.
 
 ---
 
-## 内置领域包（Domain Packs）
+## Built-in Domain Packs
 
-支持通过 `domains/<domain_id>/lexicon.json` 扩展任意专业领域，并可在 Web 工作台内实时切换、搜索与注入：
+Extend LexiPrism to any specialized domain by adding `domains/<domain_id>/lexicon.json`:
 
-| 领域包 | 路径 | 覆盖方向 |
+| Domain Pack | Path | Coverage |
 | :--- | :--- | :--- |
-| **AIGC 视频、动画与视觉概念** | [`domains/aigc/lexicon.json`](./domains/aigc/lexicon.json) | 情绪物理化、14 种画风配方、高定与服饰造型、运镜与动作特效、防崩坏反模式 |
-| **商业电商与静物广告摄影** | [`domains/ecommerce_photo/lexicon.json`](./domains/ecommerce_photo/lexicon.json) | 柔光箱勾边、焦散光影、高速水花凝固、微距凝露、洞石展台、镜面反射 |
-| **UI / UX 与前端设计系统** | [`domains/ui_design/lexicon.json`](./domains/ui_design/lexicon.json) | 黑曜石分层描边、Bento 网格与 8pt 留白、弹簧微动效、排版层级 |
-| **建筑、室内空间与环境渲染** | [`domains/architecture/lexicon.json`](./domains/architecture/lexicon.json) | 侘寂微水泥、暗藏洗墙灯带、参数化表皮、24mm 移轴两点矫正透视 |
-| **AI 音乐编曲（Suno / Udio）** | [`domains/music_audio/lexicon.json`](./domains/music_audio/lexicon.json) | 古风民乐与史诗打击乐、Lo-Fi 鼓点与电钢琴和弦、午夜爵士、侧链合成器波 |
-| **软件工程与系统架构** | [`domains/coding/lexicon.json`](./domains/coding/lexicon.json) | 闭环自适应节流、令牌桶、虚拟滚动与乐观更新、六边形架构、幂等键、请求合并 |
+| **AIGC Video, Animation & Visual Design** | [`domains/aigc/lexicon.json`](./domains/aigc/lexicon.json) | Mood-to-physics mappings, 14 style recipes, haute couture & character styling, camera/sakuga VFX vocabulary, anti-patterns |
+| **Commercial & E-Commerce Photography** | [`domains/ecommerce_photo/lexicon.json`](./domains/ecommerce_photo/lexicon.json) | Strip softbox rim light, water caustics, 1/4000s splash freeze, macro condensation, travertine pedestals |
+| **UI / UX & Design Systems** | [`domains/ui_design/lexicon.json`](./domains/ui_design/lexicon.json) | Layered surfaces, Bento grid & 8pt rhythm, spring micro-interactions, typography hierarchy |
+| **Architecture & Interior Rendering** | [`domains/architecture/lexicon.json`](./domains/architecture/lexicon.json) | Wabi-sabi microcement, indirect cove lighting, parametric facades, 24mm tilt-shift two-point perspective |
+| **AI Music & Audio (Suno / Udio)** | [`domains/music_audio/lexicon.json`](./domains/music_audio/lexicon.json) | Cinematic orchestration, Lo-Fi boom-bap Rhodes chords, late-night noir jazz, dark synthwave |
+| **Software Engineering & Architecture** | [`domains/coding/lexicon.json`](./domains/coding/lexicon.json) | Adaptive throttling, token buckets, virtualized UI, hexagonal architecture, idempotency keys, singleflight |
 
-更多扩展规范请参阅 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) to contribute a new domain pack.
 
 ---
 
-## 运行测试
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v
